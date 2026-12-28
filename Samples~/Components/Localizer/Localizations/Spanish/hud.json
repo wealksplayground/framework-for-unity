@@ -1,0 +1,10 @@
+{
+    "hud_health": "Vida",
+    "hud_mana": "Maná",
+    "hud_stamina": "Resistencia",
+    "hud_score": "Puntuación",
+    "hud_coins": "Monedas",
+    "hud_level": "Nivel",
+    "hud_objective": "Objetivo",
+    "hud_pause": "Pausa"
+}

@@ -1,0 +1,256 @@
+{
+    "Actors": [
+        { "Id": 1, "Name": "Guide" }
+    ],
+    "Events": [
+        { "Id": 1, "Name": "GiveCoins", "Parameters": [ { "Name": "amount", "Type": "Integer" } ] },
+        { "Id": 2, "Name": "SetLight", "Parameters": [ { "Name": "isOn", "Type": "Boolean" } ] }
+    ],
+    "Functions": [
+        { "Id": 1, "Name": "Coins", "ReturnType": "Integer", "Parameters": [] }
+    ],
+    "Branches": [
+        { "Id": 1, "NodeId": 15, "Value": 0, "Name": "None", "OutputPortId": 34 },
+        { "Id": 2, "NodeId": 15, "Value": 1, "Name": "One", "OutputPortId": 35 }
+    ],
+    "Dialogues": [
+        {
+            "Id": 1,
+            "Name": "Tour",
+            "Description": "Uses every kind of line, option and branch.",
+            "Nodes": [
+                {
+                    "Id": 1,
+                    "Type": "Starting",
+                    "Ports": [ { "Id": 1, "Position": 0, "Direction": "Output", "Kind": "Flow" } ]
+                },
+                {
+                    "Id": 2,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Happy", "FreeText": "Hello! This text is in the file. The lamp is on because the line raises an event when it starts." },
+                    "Ports": [
+                        { "Id": 2, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 3, "Position": 1, "Direction": "Output", "Kind": "Flow" },
+                        { "Id": 4, "Position": 2, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 48, "Position": 3, "Direction": "Input", "Kind": "Data" }
+                    ]
+                },
+                {
+                    "Id": 3,
+                    "Type": "LocalizedDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Neutral", "Section": "tour", "Label": "localized_line" },
+                    "Ports": [
+                        { "Id": 5, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 6, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 4,
+                    "Type": "FreeTextDialogueOption",
+                    "Content": { "ActorId": 1, "Mood": "Neutral", "FreeText": "What do you want to know?" },
+                    "Ports": [
+                        { "Id": 7, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 8, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 5,
+                    "Type": "FreeTextOption",
+                    "Content": { "FreeText": "Do I have three coins?" },
+                    "Ports": [
+                        { "Id": 9, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 10, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 6,
+                    "Type": "LocalizedOption",
+                    "Content": { "Section": "tour", "Label": "count_my_coins" },
+                    "Ports": [
+                        { "Id": 11, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 12, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 7,
+                    "Type": "FreeTextOption",
+                    "Content": { "FreeText": "Give me a coin" },
+                    "Ports": [
+                        { "Id": 13, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 14, "Position": 1, "Direction": "Output", "Kind": "Flow" },
+                        { "Id": 15, "Position": 2, "Direction": "Input", "Kind": "Data" }
+                    ]
+                },
+                {
+                    "Id": 8,
+                    "Type": "FreeTextOption",
+                    "Content": { "FreeText": "Goodbye" },
+                    "Ports": [
+                        { "Id": 16, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 17, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 9,
+                    "Type": "BoolBranch",
+                    "Ports": [
+                        { "Id": 18, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 19, "Position": 1, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 20, "Position": 2, "Direction": "Output", "Kind": "Flow" },
+                        { "Id": 21, "Position": 3, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 10,
+                    "Type": "BiggerEqualThan",
+                    "Ports": [
+                        { "Id": 22, "Position": 0, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 23, "Position": 1, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 24, "Position": 2, "Direction": "Output", "Kind": "Data" }
+                    ]
+                },
+                {
+                    "Id": 11,
+                    "Type": "Function",
+                    "Content": { "EntityId": 1 },
+                    "Ports": [ { "Id": 25, "Position": 0, "Direction": "Output", "Kind": "Data" } ]
+                },
+                {
+                    "Id": 12,
+                    "Type": "IntegerLiteral",
+                    "Content": { "ValueInteger": 3 },
+                    "Ports": [ { "Id": 26, "Position": 0, "Direction": "Output", "Kind": "Data" } ]
+                },
+                {
+                    "Id": 13,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Happy", "FreeText": "Yes, you have at least three." },
+                    "Ports": [
+                        { "Id": 27, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 28, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 14,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Sad", "FreeText": "No, you have fewer than three." },
+                    "Ports": [
+                        { "Id": 29, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 30, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 15,
+                    "Type": "ConditionalBranch",
+                    "Ports": [
+                        { "Id": 31, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 32, "Position": 1, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 33, "Position": 2, "Direction": "Output", "Kind": "Flow" },
+                        { "Id": 34, "Position": 3, "Direction": "Output", "Kind": "Flow" },
+                        { "Id": 35, "Position": 4, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 16,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Surprised", "FreeText": "You have several coins!" },
+                    "Ports": [
+                        { "Id": 36, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 37, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 17,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Sad", "FreeText": "You have no coins." },
+                    "Ports": [
+                        { "Id": 38, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 39, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 18,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Confused", "FreeText": "You only have one coin." },
+                    "Ports": [
+                        { "Id": 40, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 41, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 19,
+                    "Type": "Event",
+                    "Content": { "EntityId": 1, "ParameterValues": [ { "Position": 0, "ValueInteger": 1 } ] },
+                    "Ports": [
+                        { "Id": 42, "Position": 0, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 43, "Position": 1, "Direction": "Output", "Kind": "Data" }
+                    ]
+                },
+                {
+                    "Id": 20,
+                    "Type": "Event",
+                    "Content": { "EntityId": 2, "ParameterValues": [ { "Position": 0, "ValueBoolean": true } ] },
+                    "Ports": [
+                        { "Id": 44, "Position": 0, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 45, "Position": 1, "Direction": "Output", "Kind": "Data" }
+                    ]
+                },
+                {
+                    "Id": 21,
+                    "Type": "Event",
+                    "Content": { "EntityId": 2, "ParameterValues": [ { "Position": 0, "ValueBoolean": false } ] },
+                    "Ports": [
+                        { "Id": 46, "Position": 0, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 47, "Position": 1, "Direction": "Output", "Kind": "Data" }
+                    ]
+                },
+                {
+                    "Id": 22,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Happy", "FreeText": "Here you are. The option raised an event." },
+                    "Ports": [
+                        { "Id": 49, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 50, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 23,
+                    "Type": "Subdialogue",
+                    "Content": { "TargetDialogueName": "TourEnd" },
+                    "Ports": [ { "Id": 51, "Position": 0, "Direction": "Input", "Kind": "Flow" } ]
+                }
+            ]
+        }
+    ],
+    "Relations": [
+        { "OutputPortId": 1, "InputPortId": 2 },
+        { "OutputPortId": 45, "InputPortId": 4 },
+        { "OutputPortId": 47, "InputPortId": 48 },
+        { "OutputPortId": 3, "InputPortId": 5 },
+        { "OutputPortId": 6, "InputPortId": 7 },
+        { "OutputPortId": 8, "InputPortId": 9 },
+        { "OutputPortId": 8, "InputPortId": 11 },
+        { "OutputPortId": 8, "InputPortId": 13 },
+        { "OutputPortId": 8, "InputPortId": 16 },
+        { "OutputPortId": 10, "InputPortId": 18 },
+        { "OutputPortId": 25, "InputPortId": 22 },
+        { "OutputPortId": 26, "InputPortId": 23 },
+        { "OutputPortId": 24, "InputPortId": 19 },
+        { "OutputPortId": 20, "InputPortId": 27 },
+        { "OutputPortId": 21, "InputPortId": 29 },
+        { "OutputPortId": 12, "InputPortId": 31 },
+        { "OutputPortId": 25, "InputPortId": 32 },
+        { "OutputPortId": 33, "InputPortId": 36 },
+        { "OutputPortId": 34, "InputPortId": 38 },
+        { "OutputPortId": 35, "InputPortId": 40 },
+        { "OutputPortId": 14, "InputPortId": 49 },
+        { "OutputPortId": 43, "InputPortId": 15 },
+        { "OutputPortId": 17, "InputPortId": 51 },
+        { "OutputPortId": 28, "InputPortId": 7 },
+        { "OutputPortId": 30, "InputPortId": 7 },
+        { "OutputPortId": 37, "InputPortId": 7 },
+        { "OutputPortId": 39, "InputPortId": 7 },
+        { "OutputPortId": 41, "InputPortId": 7 },
+        { "OutputPortId": 50, "InputPortId": 7 }
+    ]
+}

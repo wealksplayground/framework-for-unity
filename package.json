@@ -1,0 +1,40 @@
+{
+    "name": "com.wealksplayground.framework",
+    "version": "1.0.0",
+    "displayName": "Wealk's Playground Framework",
+    "description": "A cohesive gameplay framework for Unity that bundles architecture patterns (ServiceFactory, SignalHub, Possession, Blackboard), reusable components (Cameras, CharacterControllers, Dialogue, Flocking, Localizer, Logger, Project, SceneTransition, TextEffects, Transformations) and runtime systems (AnimatorObserver, EasyPersistentSystem, FileHandling, Interpolator, ObjectDetector, ObjectInspector, Pooling, Scheduler, SerializeHandling, StateMachine).",
+    "unity": "6000.3",
+    "documentationUrl": "https://github.com/wealksplayground/framework-for-unity#readme",
+    "changelogUrl": "https://github.com/wealksplayground/framework-for-unity/blob/main/CHANGELOG.md",
+    "licensesUrl": "https://github.com/wealksplayground/framework-for-unity/blob/main/LICENSE.md",
+    "license": "MIT",
+    "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.nuget.newtonsoft-json": "3.2.1"
+    },
+    "author": {
+        "name": "Wealk's Playground",
+        "url": "https://wealksplayground.com"
+    },
+    "keywords": [
+        "framework",
+        "gameplay",
+        "architecture",
+        "systems",
+        "components",
+        "toolkit",
+        "cameras",
+        "character controller",
+        "dialogue",
+        "localization",
+        "save system",
+        "text effects"
+    ],
+    "samples": [
+        {
+            "displayName": "Samples",
+            "description": "Two scenes for each module: Overview, with everything that it can do, and Demo, with a real case. They need the Input System, the Universal Render Pipeline and the TextMesh Pro essential resources.",
+            "path": "Samples~"
+        }
+    ]
+}

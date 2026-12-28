@@ -1,0 +1,137 @@
+{
+    "Actors": [
+        { "Id": 1, "Name": "Merchant" }
+    ],
+    "Events": [
+        { "Id": 1, "Name": "GiveItem", "Parameters": [ { "Name": "item", "Type": "String" }, { "Name": "amount", "Type": "Integer" } ] }
+    ],
+    "Functions": [
+        { "Id": 1, "Name": "Gold", "ReturnType": "Integer", "Parameters": [] }
+    ],
+    "Branches": [],
+    "Dialogues": [
+        {
+            "Id": 1,
+            "Name": "Merchant",
+            "Description": "Sells a potion if the player has enough gold.",
+            "Nodes": [
+                {
+                    "Id": 1,
+                    "Type": "Starting",
+                    "Ports": [ { "Id": 1, "Position": 0, "Direction": "Output", "Kind": "Flow" } ]
+                },
+                {
+                    "Id": 2,
+                    "Type": "FreeTextDialogueOption",
+                    "Content": { "ActorId": 1, "Mood": "Happy", "FreeText": "Welcome! A potion costs 10 gold." },
+                    "Ports": [
+                        { "Id": 2, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 3, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 3,
+                    "Type": "FreeTextOption",
+                    "Content": { "FreeText": "I'll take one." },
+                    "Ports": [
+                        { "Id": 4, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 5, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 4,
+                    "Type": "FreeTextOption",
+                    "Content": { "FreeText": "Just looking." },
+                    "Ports": [
+                        { "Id": 6, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 7, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 5,
+                    "Type": "BoolBranch",
+                    "Ports": [
+                        { "Id": 8, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 9, "Position": 1, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 10, "Position": 2, "Direction": "Output", "Kind": "Flow" },
+                        { "Id": 11, "Position": 3, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 6,
+                    "Type": "BiggerEqualThan",
+                    "Ports": [
+                        { "Id": 12, "Position": 0, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 13, "Position": 1, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 14, "Position": 2, "Direction": "Output", "Kind": "Data" }
+                    ]
+                },
+                {
+                    "Id": 7,
+                    "Type": "Function",
+                    "Content": { "EntityId": 1 },
+                    "Ports": [ { "Id": 15, "Position": 0, "Direction": "Output", "Kind": "Data" } ]
+                },
+                {
+                    "Id": 8,
+                    "Type": "IntegerLiteral",
+                    "Content": { "ValueInteger": 10 },
+                    "Ports": [ { "Id": 16, "Position": 0, "Direction": "Output", "Kind": "Data" } ]
+                },
+                {
+                    "Id": 9,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Happy", "FreeText": "Here you are. Use it wisely." },
+                    "Ports": [
+                        { "Id": 17, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 18, "Position": 1, "Direction": "Output", "Kind": "Flow" },
+                        { "Id": 19, "Position": 2, "Direction": "Input", "Kind": "Data" }
+                    ]
+                },
+                {
+                    "Id": 10,
+                    "Type": "Event",
+                    "Content": {
+                        "EntityId": 1,
+                        "ParameterValues": [ { "Position": 0, "ValueString": "Potion" }, { "Position": 1, "ValueInteger": 1 } ]
+                    },
+                    "Ports": [
+                        { "Id": 20, "Position": 0, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 21, "Position": 1, "Direction": "Input", "Kind": "Data" },
+                        { "Id": 22, "Position": 2, "Direction": "Output", "Kind": "Data" }
+                    ]
+                },
+                {
+                    "Id": 11,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Sad", "FreeText": "You don't have enough gold." },
+                    "Ports": [
+                        { "Id": 23, "Position": 0, "Direction": "Input", "Kind": "Flow" },
+                        { "Id": 24, "Position": 1, "Direction": "Output", "Kind": "Flow" }
+                    ]
+                },
+                {
+                    "Id": 12,
+                    "Type": "Subdialogue",
+                    "Content": { "TargetDialogueName": "Farewell" },
+                    "Ports": [ { "Id": 25, "Position": 0, "Direction": "Input", "Kind": "Flow" } ]
+                }
+            ]
+        }
+    ],
+    "Relations": [
+        { "OutputPortId": 1, "InputPortId": 2 },
+        { "OutputPortId": 3, "InputPortId": 4 },
+        { "OutputPortId": 3, "InputPortId": 6 },
+        { "OutputPortId": 5, "InputPortId": 8 },
+        { "OutputPortId": 7, "InputPortId": 25 },
+        { "OutputPortId": 15, "InputPortId": 12 },
+        { "OutputPortId": 16, "InputPortId": 13 },
+        { "OutputPortId": 14, "InputPortId": 9 },
+        { "OutputPortId": 10, "InputPortId": 17 },
+        { "OutputPortId": 11, "InputPortId": 23 },
+        { "OutputPortId": 22, "InputPortId": 19 },
+        { "OutputPortId": 18, "InputPortId": 25 },
+        { "OutputPortId": 24, "InputPortId": 25 }
+    ]
+}

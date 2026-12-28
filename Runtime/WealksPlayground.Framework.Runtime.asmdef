@@ -1,0 +1,23 @@
+{
+    "name": "WealksPlayground.Framework.Runtime",
+    "rootNamespace": "WealksPlayground",
+    "references": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.7.0",
+            "define": "UGUI_ADVANCED_TEXT"
+        }
+    ],
+    "noEngineReferences": false
+}

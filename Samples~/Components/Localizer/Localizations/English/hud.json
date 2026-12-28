@@ -1,0 +1,10 @@
+{
+    "hud_health": "Health",
+    "hud_mana": "Mana",
+    "hud_stamina": "Stamina",
+    "hud_score": "Score",
+    "hud_coins": "Coins",
+    "hud_level": "Level",
+    "hud_objective": "Objective",
+    "hud_pause": "Pause"
+}

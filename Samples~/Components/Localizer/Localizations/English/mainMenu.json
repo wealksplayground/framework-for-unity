@@ -1,0 +1,10 @@
+{
+    "menu_main": "Main Menu",
+    "menu_play": "Play",
+    "menu_continue": "Continue",
+    "menu_new_game": "New Game",
+    "menu_load_game": "Load Game",
+    "menu_settings": "Settings",
+    "menu_credits": "Credits",
+    "menu_exit": "Exit"
+}

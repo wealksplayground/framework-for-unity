@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71d9cae6119fb1540afecc26ff4cef78, type: 3}
+  m_Name: TextEffectLibrary
+  m_EditorClassIdentifier: WealksPlayground.Framework.Runtime::WealksPlayground.Components.TextEffects.Runtime.TextEffectLibrary
+  definitions:
+  - {fileID: 11400000, guid: fd11ab494da20da4ea8cd9f4c2096b99, type: 2}
+  - {fileID: 11400000, guid: 8277efcbe2774554ebbbcbc299dba3f5, type: 2}
+  - {fileID: 11400000, guid: 25afeaa84892df34ebff40515e6c8a5b, type: 2}
+  - {fileID: 11400000, guid: ef7ec5887ee608a48940adcd40189baf, type: 2}
+  - {fileID: 11400000, guid: d895cf2400bfb4244a65972bc3640ea9, type: 2}
+  - {fileID: 11400000, guid: a2f22f0697e379b4e96578768bd9f0d7, type: 2}
+  - {fileID: 11400000, guid: d5578c3a945e7c243aba102799cc0732, type: 2}
+  - {fileID: 11400000, guid: 6b7ea5d5ac033584197836e77099e5fe, type: 2}
+  - {fileID: 11400000, guid: b6b2d8e931c581b44884e0dd49583ded, type: 2}
+  - {fileID: 11400000, guid: fb2d8d7861aa450448829cf8e136a610, type: 2}

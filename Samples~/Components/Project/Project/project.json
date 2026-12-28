@@ -1,0 +1,7 @@
+{
+    "Name": "Space Rescue",
+    "Version": "1.2.0",
+    "DefaultLanguage": "English",
+    "IncludedLanguages": [ "English", "Spanish", "Catalonian" ],
+    "MinimumLogLevel": "Information"
+}

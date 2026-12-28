@@ -1,0 +1,28 @@
+{
+    "Actors": [
+        { "Id": 1, "Name": "Guide" }
+    ],
+    "Dialogues": [
+        {
+            "Id": 1,
+            "Name": "TourEnd",
+            "Description": "End of the tour, which is in another file.",
+            "Nodes": [
+                {
+                    "Id": 1,
+                    "Type": "Starting",
+                    "Ports": [ { "Id": 1, "Position": 0, "Direction": "Output", "Kind": "Flow" } ]
+                },
+                {
+                    "Id": 2,
+                    "Type": "FreeTextDialogue",
+                    "Content": { "ActorId": 1, "Mood": "Happy", "FreeText": "Goodbye! This line is in another file." },
+                    "Ports": [ { "Id": 2, "Position": 0, "Direction": "Input", "Kind": "Flow" } ]
+                }
+            ]
+        }
+    ],
+    "Relations": [
+        { "OutputPortId": 1, "InputPortId": 2 }
+    ]
+}
